@@ -1,0 +1,163 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>👨‍🏫 Gestion des Enseignants</h1>
+
+  <!-- FORMULAIRE AJOUT -->
+
+  <div class="card">
+
+    <h2>Ajouter un enseignant</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Matricule"
+        [(ngModel)]="nouvelEnseignant.matricule">
+
+      <input
+        type="text"
+        placeholder="Nom"
+        [(ngModel)]="nouvelEnseignant.nom">
+
+      <input
+        type="text"
+        placeholder="Prénom"
+        [(ngModel)]="nouvelEnseignant.prenom">
+
+      <input
+        type="text"
+        placeholder="Spécialité"
+        [(ngModel)]="nouvelEnseignant.specialite">
+
+      <input
+        type="text"
+        placeholder="Téléphone"
+        [(ngModel)]="nouvelEnseignant.telephone">
+
+      <input
+        type="email"
+        placeholder="Email"
+        [(ngModel)]="nouvelEnseignant.email">
+
+    </div>
+
+    <button
+      class="btn-add"
+      (click)="ajouterEnseignant()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <!-- LISTE DES ENSEIGNANTS -->
+
+  <div class="card">
+
+    <h2>Liste des Enseignants</h2>
+
+    <p>
+      Nombre d'enseignants :
+      <strong>{{ enseignants.length }}</strong>
+    </p>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Matricule</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Spécialité</th>
+          <th>Téléphone</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let e of enseignants">
+
+          <td>{{ e.id }}</td>
+          <td>{{ e.matricule }}</td>
+          <td>{{ e.nom }}</td>
+          <td>{{ e.prenom }}</td>
+          <td>{{ e.specialite }}</td>
+          <td>{{ e.telephone }}</td>
+          <td>{{ e.email }}</td>
+
+          <td>
+
+            <button
+              class="btn-edit"
+              (click)="modifierEnseignant(e)">
+              Modifier
+            </button>
+
+            <button
+              class="btn-delete"
+              (click)="supprimerEnseignant(e.id)">
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- FORMULAIRE MODIFICATION -->
+
+  <div
+    class="card"
+    *ngIf="enseignantSelectionne">
+
+    <h2>Modifier un enseignant</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        [(ngModel)]="enseignantSelectionne.matricule">
+
+      <input
+        type="text"
+        [(ngModel)]="enseignantSelectionne.nom">
+
+      <input
+        type="text"
+        [(ngModel)]="enseignantSelectionne.prenom">
+
+      <input
+        type="text"
+        [(ngModel)]="enseignantSelectionne.specialite">
+
+      <input
+        type="text"
+        [(ngModel)]="enseignantSelectionne.telephone">
+
+      <input
+        type="email"
+        [(ngModel)]="enseignantSelectionne.email">
+
+    </div>
+
+    <button
+      class="btn-add"
+      (click)="enregistrerModification()">
+      Enregistrer
+    </button>
+
+  </div>
+
+</div>

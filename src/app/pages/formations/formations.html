@@ -1,0 +1,104 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>📚 Gestion des Formations</h1>
+
+  <div class="card">
+
+    <h2>Ajouter une formation</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Nom"
+        [(ngModel)]="nouvelleFormation.nom">
+
+      <input
+        type="text"
+        placeholder="Niveau"
+        [(ngModel)]="nouvelleFormation.niveau">
+
+      <input
+        type="text"
+        placeholder="Type"
+        [(ngModel)]="nouvelleFormation.typeFormation">
+
+      <input
+        type="date"
+        [(ngModel)]="nouvelleFormation.dateDebut">
+
+      <input
+        type="date"
+        [(ngModel)]="nouvelleFormation.dateFin">
+
+      <input
+        type="number"
+        placeholder="Montant"
+        [(ngModel)]="nouvelleFormation.montant">
+
+    </div>
+
+    <button
+      class="btn-add"
+      (click)="ajouterFormation()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Liste des Formations</h2>
+
+    <p>Nombre de formations : {{ formations.length }}</p>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Niveau</th>
+          <th>Type</th>
+          <th>Montant</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let f of formations">
+
+          <td>{{ f.id }}</td>
+          <td>{{ f.nom }}</td>
+          <td>{{ f.niveau }}</td>
+          <td>{{ f.typeFormation }}</td>
+          <td>{{ f.montant }}</td>
+
+          <td>
+
+            <button
+              class="btn-edit"
+              (click)="modifierFormation(f)">
+              Modifier
+            </button>
+
+            <button
+              class="btn-delete"
+              (click)="supprimerFormation(f.id)">
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

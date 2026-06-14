@@ -1,0 +1,59 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>🎓 Tableau de Bord UCHK</h1>
+
+  <div class="cards">
+
+    <div
+      class="card card-etudiants"
+      routerLink="/etudiants">
+
+      <h2>Étudiants</h2>
+
+      <div class="number">
+        {{ nombreEtudiants }}
+      </div>
+
+    </div>
+
+    <div
+      class="card card-formations"
+      routerLink="/formations">
+
+      <h2>Formations</h2>
+
+      <div class="number">
+        {{ nombreFormations }}
+      </div>
+
+    </div>
+
+    <div
+      class="card card-enseignants"
+      routerLink="/enseignants">
+
+      <h2>Enseignants</h2>
+
+      <div class="number">
+        {{ nombreEnseignants }}
+      </div>
+
+    </div>
+
+    <div
+      class="card card-utilisateurs"
+      routerLink="/utilisateurs">
+
+      <h2>Utilisateurs</h2>
+
+      <div class="number">
+        {{ nombreUtilisateurs }}
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

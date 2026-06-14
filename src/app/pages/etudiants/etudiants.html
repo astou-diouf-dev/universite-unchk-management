@@ -1,0 +1,84 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>🎓 Gestion des Étudiants</h1>
+
+  <div class="card">
+
+    <h2>Ajouter un étudiant</h2>
+
+    <div class="form-grid">
+
+      <input type="text" placeholder="INE" [(ngModel)]="nouvelEtudiant.ine">
+
+      <input type="text" placeholder="Nom" [(ngModel)]="nouvelEtudiant.nom">
+
+      <input type="text" placeholder="Prénom" [(ngModel)]="nouvelEtudiant.prenom">
+
+      <input type="date" [(ngModel)]="nouvelEtudiant.dateNaissance">
+
+      <input type="text" placeholder="Promotion" [(ngModel)]="nouvelEtudiant.promo">
+
+      <input type="number" placeholder="Année début" [(ngModel)]="nouvelEtudiant.anneeDebut">
+
+      <input type="number" placeholder="Année sortie" [(ngModel)]="nouvelEtudiant.anneeSortie">
+
+    </div>
+
+    <button class="btn-add" (click)="ajouterEtudiant()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Liste des Étudiants ({{ etudiants.length }})</h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>INE</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Promotion</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let e of etudiants">
+
+          <td>{{ e.id }}</td>
+          <td>{{ e.ine }}</td>
+          <td>{{ e.nom }}</td>
+          <td>{{ e.prenom }}</td>
+          <td>{{ e.promo }}</td>
+
+          <td>
+
+            <button class="btn-edit"
+                    (click)="modifierEtudiant(e)">
+              Modifier
+            </button>
+
+            <button class="btn-delete"
+                    (click)="supprimerEtudiant(e.id)">
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
