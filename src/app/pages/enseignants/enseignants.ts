@@ -31,7 +31,9 @@ export class Enseignants implements OnInit {
 
   enseignantSelectionne: any = null;
 
-  constructor(private enseignantService: EnseignantService) {}
+  constructor(
+    private enseignantService: EnseignantService
+  ) {}
 
   ngOnInit(): void {
     this.chargerEnseignants();
@@ -39,30 +41,47 @@ export class Enseignants implements OnInit {
 
   chargerEnseignants(): void {
 
-  this.enseignantService
-    .getEnseignants()
-    .subscribe({
-      next: (data: any[]) => {
+    this.enseignantService
+      .getEnseignants()
+      .subscribe({
+        next: (data: any[]) => {
 
-        console.log('ENSEIGNANTS RECUS =', data);
-        console.log('LONGUEUR =', data.length);
+          console.log('ENSEIGNANTS = ', data);
 
-        this.enseignants = data;
+          this.enseignants = data;
 
-      },
-      error: (err: any) => {
-        console.error(err);
-      }
-    });
+        },
+        error: (err: any) => {
+          console.error(err);
+        }
+      });
 
-}
+  }
 
   ajouterEnseignant(): void {
+
     this.enseignantService
       .ajouterEnseignant(this.nouvelEnseignant)
-      .subscribe(() => {
-        this.chargerEnseignants();
+      .subscribe({
+        next: () => {
+
+          this.nouvelEnseignant = {
+            matricule: '',
+            nom: '',
+            prenom: '',
+            specialite: '',
+            telephone: '',
+            email: ''
+          };
+
+          this.chargerEnseignants();
+
+        },
+        error: (err: any) => {
+          console.error(err);
+        }
       });
+
   }
 
   modifierEnseignant(enseignant: any): void {
@@ -70,22 +89,44 @@ export class Enseignants implements OnInit {
   }
 
   enregistrerModification(): void {
+
     this.enseignantService
       .modifierEnseignant(
         this.enseignantSelectionne.id,
         this.enseignantSelectionne
       )
-      .subscribe(() => {
-        this.chargerEnseignants();
-        this.enseignantSelectionne = null;
+      .subscribe({
+        next: () => {
+
+          this.enseignantSelectionne = null;
+
+          this.chargerEnseignants();
+
+        },
+        error: (err: any) => {
+          console.error(err);
+        }
       });
+
   }
 
   supprimerEnseignant(id: number): void {
-    this.enseignantService
-      .supprimerEnseignant(id)
-      .subscribe(() => {
-        this.chargerEnseignants();
-      });
+
+    if (confirm('Supprimer cet enseignant ?')) {
+
+      this.enseignantService
+        .supprimerEnseignant(id)
+        .subscribe({
+          next: () => {
+            this.chargerEnseignants();
+          },
+          error: (err: any) => {
+            console.error(err);
+          }
+        });
+
+    }
+
   }
+
 }

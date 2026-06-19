@@ -1,0 +1,98 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>🎓 Gestion des Stages</h1>
+
+  <div class="card">
+
+    <h2>Ajouter un stage</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Entreprise"
+        [(ngModel)]="nouveauStage.entreprise">
+
+      <input
+        type="text"
+        placeholder="Poste"
+        [(ngModel)]="nouveauStage.poste">
+
+      <input
+        type="text"
+        placeholder="Étudiant"
+        [(ngModel)]="nouveauStage.etudiant">
+
+      <input
+        type="date"
+        [(ngModel)]="nouveauStage.dateDebut">
+
+      <input
+        type="date"
+        [(ngModel)]="nouveauStage.dateFin">
+
+    </div>
+
+    <button
+      class="btn-add"
+      (click)="ajouterStage()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>
+      Liste des Stages
+      ({{ stages.length }})
+    </h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Entreprise</th>
+          <th>Poste</th>
+          <th>Étudiant</th>
+          <th>Date Début</th>
+          <th>Date Fin</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let s of stages">
+
+          <td>{{ s.id }}</td>
+          <td>{{ s.entreprise }}</td>
+          <td>{{ s.poste }}</td>
+          <td>{{ s.etudiant }}</td>
+          <td>{{ s.dateDebut }}</td>
+          <td>{{ s.dateFin }}</td>
+
+         <button
+  class="btn-edit"
+  (click)="editerStage(s)">
+  Modifier
+</button>
+
+<button
+  class="btn-delete"
+  (click)="supprimerStage(s.id)">
+  Supprimer
+</button>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div><p>stages works!</p>

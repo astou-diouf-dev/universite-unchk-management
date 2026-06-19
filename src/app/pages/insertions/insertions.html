@@ -1,0 +1,127 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>📈 Insertions Professionnelles</h1>
+
+  <div class="card">
+
+    <h2>Ajouter une insertion</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Étudiant"
+        [(ngModel)]="nouvelleInsertion.etudiant">
+
+      <input
+        type="text"
+        placeholder="Entreprise"
+        [(ngModel)]="nouvelleInsertion.entreprise">
+
+      <input
+        type="text"
+        placeholder="Poste"
+        [(ngModel)]="nouvelleInsertion.poste">
+
+      <input
+        type="date"
+        [(ngModel)]="nouvelleInsertion.dateInsertion">
+
+      <select
+        [(ngModel)]="nouvelleInsertion.typeContrat">
+
+        <option value="">
+          Choisir un type de contrat
+        </option>
+
+        <option value="CDI">
+          CDI
+        </option>
+
+        <option value="CDD">
+          CDD
+        </option>
+
+        <option value="Stage">
+          Stage
+        </option>
+
+        <option value="Freelance">
+          Freelance
+        </option>
+
+      </select>
+
+    </div>
+
+    <button
+      class="btn-add"
+      (click)="ajouterInsertion()">
+
+      {{ modeEdition ? 'Mettre à jour' : 'Ajouter' }}
+
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>
+      Liste des Insertions
+      ({{ insertions.length }})
+    </h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Étudiant</th>
+          <th>Entreprise</th>
+          <th>Poste</th>
+          <th>Date Insertion</th>
+          <th>Type Contrat</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let i of insertions">
+
+          <td>{{ i.id }}</td>
+          <td>{{ i.etudiant }}</td>
+          <td>{{ i.entreprise }}</td>
+          <td>{{ i.poste }}</td>
+          <td>{{ i.dateInsertion }}</td>
+          <td>{{ i.typeContrat }}</td>
+
+          <td>
+
+            <button
+              class="btn-edit"
+              (click)="editerInsertion(i)">
+              Modifier
+            </button>
+
+            <button
+              class="btn-delete"
+              (click)="supprimerInsertion(i.id)">
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

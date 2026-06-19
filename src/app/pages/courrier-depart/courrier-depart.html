@@ -1,0 +1,118 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>📤 Administration - Courriers Départ</h1>
+
+  <div class="card">
+
+    <h2>Ajouter un courrier</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Numéro"
+        [(ngModel)]="nouveauCourrier.numero">
+
+      <input
+        type="text"
+        placeholder="Objet"
+        [(ngModel)]="nouveauCourrier.objet">
+
+      <input
+        type="text"
+        placeholder="Destinataire"
+        [(ngModel)]="nouveauCourrier.destinataire">
+
+      <input
+        type="date"
+        [(ngModel)]="nouveauCourrier.dateEnvoi">
+
+      <select
+        [(ngModel)]="nouveauCourrier.statut">
+
+        <option value="">
+          Choisir un statut
+        </option>
+
+        <option value="Envoyé">
+          Envoyé
+        </option>
+
+        <option value="En attente">
+          En attente
+        </option>
+
+        <option value="Archivé">
+          Archivé
+        </option>
+
+      </select>
+
+    </div>
+
+    <button
+      class="btn-add"
+      (click)="ajouterCourrier()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>
+      Liste des Courriers
+      ({{ courriers.length }})
+    </h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Numéro</th>
+          <th>Objet</th>
+          <th>Destinataire</th>
+          <th>Date</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let c of courriers">
+
+          <td>{{ c.id }}</td>
+          <td>{{ c.numero }}</td>
+          <td>{{ c.objet }}</td>
+          <td>{{ c.destinataire }}</td>
+          <td>{{ c.dateEnvoi }}</td>
+          <td>{{ c.statut }}</td>
+
+          <td>
+
+  <button
+    class="btn-edit"
+    (click)="editerCourrier(c)">
+    Modifier
+  </button>
+
+  <button
+    class="btn-delete"
+    (click)="supprimerCourrier(c.id)">
+    Supprimer
+  </button>
+
+</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,98 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>📢 Circulaires</h1>
+
+  <div class="card">
+
+    <h2>Nouvelle Circulaire</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Référence"
+        [(ngModel)]="nouvelleCirculaire.reference">
+
+      <input
+        type="text"
+        placeholder="Objet"
+        [(ngModel)]="nouvelleCirculaire.objet">
+
+      <input
+        type="date"
+        [(ngModel)]="nouvelleCirculaire.datePublication">
+
+    </div>
+
+    <textarea
+      rows="6"
+      placeholder="Contenu"
+      [(ngModel)]="nouvelleCirculaire.contenu">
+    </textarea>
+
+    <br><br>
+
+    <button
+      class="btn-add"
+      (click)="ajouterCirculaire()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>
+      Liste des Circulaires
+      ({{ circulaires.length }})
+    </h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Référence</th>
+          <th>Objet</th>
+          <th>Date</th>
+          <th>Contenu</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let c of circulaires">
+
+          <td>{{ c.id }}</td>
+          <td>{{ c.reference }}</td>
+          <td>{{ c.objet }}</td>
+          <td>{{ c.datePublication }}</td>
+          <td>{{ c.contenu }}</td>
+
+          <td>
+
+  <button
+    class="btn-edit"
+    (click)="editerCirculaire(c)">
+    Modifier
+  </button>
+
+  <button
+    class="btn-delete"
+    (click)="supprimerCirculaire(c.id)">
+    Supprimer
+  </button>
+
+</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

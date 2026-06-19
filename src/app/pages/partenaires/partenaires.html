@@ -1,0 +1,100 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>🤝 Partenaires</h1>
+
+  <div class="card">
+
+    <h2>Nouveau Partenaire</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Nom"
+        [(ngModel)]="nouveauPartenaire.nom">
+
+      <input
+        type="text"
+        placeholder="Domaine"
+        [(ngModel)]="nouveauPartenaire.domaine">
+
+      <input
+        type="text"
+        placeholder="Téléphone"
+        [(ngModel)]="nouveauPartenaire.telephone">
+
+      <input
+        type="email"
+        placeholder="Email"
+        [(ngModel)]="nouveauPartenaire.email">
+
+      <input
+        type="text"
+        placeholder="Contact principal"
+        [(ngModel)]="nouveauPartenaire.contactPrincipal">
+
+    </div>
+
+    <button
+      class="btn-add"
+      (click)="ajouterPartenaire()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>
+      Liste des Partenaires
+      ({{ partenaires.length }})
+    </h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Domaine</th>
+          <th>Téléphone</th>
+          <th>Email</th>
+          <th>Contact</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let p of partenaires">
+
+          <td>{{ p.id }}</td>
+          <td>{{ p.nom }}</td>
+          <td>{{ p.domaine }}</td>
+          <td>{{ p.telephone }}</td>
+          <td>{{ p.email }}</td>
+          <td>{{ p.contactPrincipal }}</td>
+
+         <button
+  class="btn-edit"
+  (click)="editerPartenaire(p)">
+  Modifier
+</button>
+
+<button
+  class="btn-delete"
+  (click)="supprimerPartenaire(p.id)">
+  Supprimer
+</button>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

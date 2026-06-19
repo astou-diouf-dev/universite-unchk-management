@@ -2,57 +2,99 @@
 
 <div class="content">
 
-  <h1>🎓 Tableau de Bord UCHK</h1>
+  <h1>📊 Tableau de Bord Université</h1>
 
-  <div class="cards">
+  <div class="welcome-section">
+
+    <h2>Bienvenue sur la plateforme UNCHK</h2>
+
+    <p>
+      Gestion des étudiants, formations,
+      enseignants, administration et
+      insertion professionnelle.
+    </p>
+
+  </div>
+
+  <div class="stats-grid">
 
     <div
-      class="card card-etudiants"
-      routerLink="/etudiants">
+      class="card"
+      (click)="naviguer('/etudiants')">
 
-      <h2>Étudiants</h2>
-
-      <div class="number">
-        {{ nombreEtudiants }}
-      </div>
+      <h2>👨‍🎓 Étudiants</h2>
+      <p>{{ stats.etudiants || 0 }}</p>
 
     </div>
 
     <div
-      class="card card-formations"
-      routerLink="/formations">
+      class="card"
+      (click)="naviguer('/enseignants')">
 
-      <h2>Formations</h2>
-
-      <div class="number">
-        {{ nombreFormations }}
-      </div>
+      <h2>👨‍🏫 Enseignants</h2>
+      <p>{{ stats.enseignants || 0 }}</p>
 
     </div>
 
     <div
-      class="card card-enseignants"
-      routerLink="/enseignants">
+      class="card"
+      (click)="naviguer('/formations')">
 
-      <h2>Enseignants</h2>
-
-      <div class="number">
-        {{ nombreEnseignants }}
-      </div>
+      <h2>📚 Formations</h2>
+      <p>{{ stats.formations || 0 }}</p>
 
     </div>
 
     <div
-      class="card card-utilisateurs"
-      routerLink="/utilisateurs">
+      class="card"
+      (click)="naviguer('/utilisateurs')">
 
-      <h2>Utilisateurs</h2>
-
-      <div class="number">
-        {{ nombreUtilisateurs }}
-      </div>
+      <h2>👥 Utilisateurs</h2>
+      <p>{{ stats.utilisateurs || 0 }}</p>
 
     </div>
+
+    <div
+      class="card"
+      (click)="naviguer('/partenaires')">
+
+      <h2>🤝 Partenaires</h2>
+      <p>{{ stats.partenaires || 0 }}</p>
+
+    </div>
+
+    <div
+      class="card"
+      (click)="naviguer('/stages')">
+
+      <h2>🎓 Stages</h2>
+      <p>{{ stats.stages || 0 }}</p>
+
+    </div>
+
+    <div
+      class="card"
+      (click)="naviguer('/insertions')">
+
+      <h2>📈 Insertions</h2>
+      <p>{{ stats.insertions || 0 }}</p>
+
+    </div>
+
+    <div
+      class="card"
+      (click)="naviguer('/communication')">
+
+      <h2>📄 Comptes Rendus</h2>
+      <p>{{ stats.comptesRendus || 0 }}</p>
+
+    </div>
+
+  </div>
+
+  <div class="chart-container">
+
+    <canvas id="statsChart"></canvas>
 
   </div>
 

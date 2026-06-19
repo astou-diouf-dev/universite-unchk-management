@@ -4,114 +4,34 @@
 
   <h1>👤 Gestion des Utilisateurs</h1>
 
-  <div class="card">
+  <h2>Total : {{ utilisateurs.length }}</h2>
 
-    <h2>Ajouter un utilisateur</h2>
+  <table>
 
-    <div class="form-grid">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Email</th>
+        <th>Rôle</th>
+      </tr>
+    </thead>
 
-      <input
-        type="text"
-        placeholder="Nom"
-        [(ngModel)]="nouvelUtilisateur.nom">
+    <tbody>
 
-      <input
-        type="text"
-        placeholder="Prénom"
-        [(ngModel)]="nouvelUtilisateur.prenom">
+      <tr *ngFor="let u of utilisateurs">
 
-      <input
-        type="email"
-        placeholder="Email"
-        [(ngModel)]="nouvelUtilisateur.email">
+        <td>{{ u.id }}</td>
+        <td>{{ u.nom }}</td>
+        <td>{{ u.prenom }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.role }}</td>
 
-      <input
-        type="password"
-        placeholder="Mot de passe"
-        [(ngModel)]="nouvelUtilisateur.motDePasse">
+      </tr>
 
-      <select
-        [(ngModel)]="nouvelUtilisateur.role">
+    </tbody>
 
-        <option value="">
-          Choisir un rôle
-        </option>
-
-        <option value="ADMIN">
-          ADMIN
-        </option>
-
-        <option value="GESTIONNAIRE">
-          GESTIONNAIRE
-        </option>
-
-        <option value="SECRETAIRE">
-          SECRETAIRE
-        </option>
-
-      </select>
-
-    </div>
-
-    <button
-      class="btn-add"
-      (click)="ajouterUtilisateur()">
-      Ajouter
-    </button>
-
-  </div>
-
-  <div class="card">
-
-    <h2>Liste des Utilisateurs</h2>
-
-    <table>
-
-      <thead>
-
-        <tr>
-          <th>ID</th>
-          <th>Nom</th>
-          <th>Prénom</th>
-          <th>Email</th>
-          <th>Rôle</th>
-          <th>Actions</th>
-        </tr>
-
-      </thead>
-
-      <tbody>
-
-        <tr *ngFor="let u of utilisateurs">
-
-          <td>{{ u.id }}</td>
-          <td>{{ u.nom }}</td>
-          <td>{{ u.prenom }}</td>
-          <td>{{ u.email }}</td>
-          <td>{{ u.role }}</td>
-
-          <td>
-
-            <button
-              class="btn-edit"
-              (click)="modifierUtilisateur(u)">
-              Modifier
-            </button>
-
-            <button
-              class="btn-delete"
-              (click)="supprimerUtilisateur(u.id)">
-              Supprimer
-            </button>
-
-          </td>
-
-        </tr>
-
-      </tbody>
-
-    </table>
-
-  </div>
+  </table>
 
 </div>

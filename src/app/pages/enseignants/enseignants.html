@@ -4,8 +4,6 @@
 
   <h1>👨‍🏫 Gestion des Enseignants</h1>
 
-  <!-- FORMULAIRE AJOUT -->
-
   <div class="card">
 
     <h2>Ajouter un enseignant</h2>
@@ -52,16 +50,11 @@
 
   </div>
 
-  <!-- LISTE DES ENSEIGNANTS -->
-
   <div class="card">
 
     <h2>Liste des Enseignants</h2>
 
-    <p>
-      Nombre d'enseignants :
-      <strong>{{ enseignants.length }}</strong>
-    </p>
+    <p>Total : {{ enseignants.length }}</p>
 
     <table>
 
@@ -113,50 +106,6 @@
       </tbody>
 
     </table>
-
-  </div>
-
-  <!-- FORMULAIRE MODIFICATION -->
-
-  <div
-    class="card"
-    *ngIf="enseignantSelectionne">
-
-    <h2>Modifier un enseignant</h2>
-
-    <div class="form-grid">
-
-      <input
-        type="text"
-        [(ngModel)]="enseignantSelectionne.matricule">
-
-      <input
-        type="text"
-        [(ngModel)]="enseignantSelectionne.nom">
-
-      <input
-        type="text"
-        [(ngModel)]="enseignantSelectionne.prenom">
-
-      <input
-        type="text"
-        [(ngModel)]="enseignantSelectionne.specialite">
-
-      <input
-        type="text"
-        [(ngModel)]="enseignantSelectionne.telephone">
-
-      <input
-        type="email"
-        [(ngModel)]="enseignantSelectionne.email">
-
-    </div>
-
-    <button
-      class="btn-add"
-      (click)="enregistrerModification()">
-      Enregistrer
-    </button>
 
   </div>
 

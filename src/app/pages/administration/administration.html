@@ -1,0 +1,121 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>📂 Administration - Courriers Arrivés</h1>
+
+  <div class="card">
+
+    <h2>Ajouter un courrier</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Numéro"
+        [(ngModel)]="nouveauCourrier.numero">
+
+      <input
+        type="text"
+        placeholder="Objet"
+        [(ngModel)]="nouveauCourrier.objet">
+
+      <input
+        type="text"
+        placeholder="Expéditeur"
+        [(ngModel)]="nouveauCourrier.expediteur">
+
+      <input
+        type="date"
+        [(ngModel)]="nouveauCourrier.dateReception">
+
+      <select
+        [(ngModel)]="nouveauCourrier.statut">
+
+        <option value="">
+          Choisir un statut
+        </option>
+
+        <option value="Reçu">
+          Reçu
+        </option>
+
+        <option value="Traité">
+          Traité
+        </option>
+
+        <option value="Archivé">
+          Archivé
+        </option>
+
+      </select>
+
+    </div>
+
+    <button
+      class="btn-add"
+      (click)="ajouterCourrier()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>
+      Liste des Courriers
+      ({{ courriers.length }})
+    </h2>
+
+    <table>
+
+      <thead>
+
+      <tr>
+        <th>ID</th>
+        <th>Numéro</th>
+        <th>Objet</th>
+        <th>Expéditeur</th>
+        <th>Date</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr *ngFor="let c of courriers">
+
+        <td>{{ c.id }}</td>
+        <td>{{ c.numero }}</td>
+        <td>{{ c.objet }}</td>
+        <td>{{ c.expediteur }}</td>
+        <td>{{ c.dateReception }}</td>
+        <td>{{ c.statut }}</td>
+
+        <td>
+
+  <button
+    class="btn-edit"
+    (click)="editerCourrier(c)">
+    Modifier
+  </button>
+
+  <button
+    class="btn-delete"
+    (click)="supprimerCourrier(c.id)">
+    Supprimer
+  </button>
+
+</td>
+
+      </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,3 +1,4 @@
+import { ChangeDetectorRef } from '@angular/core';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,28 +31,41 @@ export class Utilisateurs implements OnInit {
 
   utilisateurSelectionne: any = null;
 
-  constructor(
-    private utilisateurService: UtilisateurService
-  ) {}
-
+ constructor(
+  private utilisateurService: UtilisateurService,
+  private cdr: ChangeDetectorRef
+) {}
   ngOnInit(): void {
     this.chargerUtilisateurs();
   }
 
   chargerUtilisateurs(): void {
 
-    this.utilisateurService
-      .getUtilisateurs()
-      .subscribe({
-        next: (data: any[]) => {
-          this.utilisateurs = data;
-        },
-        error: (err) => {
-          console.error(err);
-        }
-      });
+  console.log('CHARGEMENT UTILISATEURS');
 
-  }
+  this.utilisateurService
+    .getUtilisateurs()
+    .subscribe({
+      next: (data: any[]) => {
+
+  console.log('UTILISATEURS RECUS =', data);
+
+  this.utilisateurs = data;
+
+  this.cdr.detectChanges();
+
+  console.log(
+    'APRES DETECT =',
+    this.utilisateurs.length
+  );
+
+},
+      error: (err: any) => {
+        console.error(err);
+      }
+    });
+
+}
 
   ajouterUtilisateur(): void {
 

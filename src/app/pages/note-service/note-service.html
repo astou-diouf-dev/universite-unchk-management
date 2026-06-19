@@ -1,0 +1,92 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>📝 Notes de Service</h1>
+
+  <div class="card">
+
+    <h2>Ajouter une note</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Titre"
+        [(ngModel)]="nouvelleNote.titre">
+
+      <input
+        type="date"
+        [(ngModel)]="nouvelleNote.dateNote">
+
+    </div>
+
+    <textarea
+      rows="6"
+      placeholder="Contenu"
+      [(ngModel)]="nouvelleNote.contenu">
+    </textarea>
+
+    <br><br>
+
+    <button
+      class="btn-add"
+      (click)="ajouterNote()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>
+      Liste des Notes
+      ({{ notes.length }})
+    </h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Titre</th>
+          <th>Date</th>
+          <th>Contenu</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let n of notes">
+
+          <td>{{ n.id }}</td>
+          <td>{{ n.titre }}</td>
+          <td>{{ n.dateNote }}</td>
+          <td>{{ n.contenu }}</td>
+
+          <td>
+
+  <button
+    class="btn-edit"
+    (click)="editerNote(n)">
+    Modifier
+  </button>
+
+  <button
+    class="btn-delete"
+    (click)="supprimerNote(n.id)">
+    Supprimer
+  </button>
+
+</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

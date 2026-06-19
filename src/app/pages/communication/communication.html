@@ -1,0 +1,100 @@
+<app-sidebar></app-sidebar>
+
+<div class="content">
+
+  <h1>📄 Gestion des Comptes Rendus</h1>
+
+  <div class="card">
+
+    <h2>Ajouter un compte rendu</h2>
+
+    <div class="form-grid">
+
+      <input
+        type="text"
+        placeholder="Titre"
+        [(ngModel)]="nouveauCompteRendu.titre">
+
+      <select
+        [(ngModel)]="nouveauCompteRendu.type">
+
+        <option value="">Choisir un type</option>
+        <option value="Réunion">Réunion</option>
+        <option value="Séminaire">Séminaire</option>
+        <option value="Webinaire">Webinaire</option>
+        <option value="Conseil Universitaire">Conseil Universitaire</option>
+        <option value="Rencontre">Rencontre</option>
+
+      </select>
+
+      <input
+        type="date"
+        [(ngModel)]="nouveauCompteRendu.dateReunion">
+
+    </div>
+
+    <textarea
+      rows="6"
+      placeholder="Contenu du compte rendu"
+      [(ngModel)]="nouveauCompteRendu.contenu">
+    </textarea>
+
+    <br><br>
+
+    <button
+      class="btn-add"
+      (click)="ajouterCompteRendu()">
+      Ajouter
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>
+      Liste des Comptes Rendus
+      ({{ compteRendus.length }})
+    </h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Titre</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let c of compteRendus">
+
+          <td>{{ c.id }}</td>
+          <td>{{ c.titre }}</td>
+          <td>{{ c.type }}</td>
+          <td>{{ c.dateReunion }}</td>
+
+          <td>
+
+            <button
+              class="btn-delete"
+              (click)="supprimerCompteRendu(c.id)">
+              Supprimer
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
